@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📒 Contact Book</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <h1>📒 Contact Book</h1>
+    <nav>
+      <a href="/">Home</a>
+      <a href="#add-contact">Add Contact</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <!-- Contact List -->
+    <h2>My Contacts</h2>
+
+    {% if contacts|length == 0 %}
+      <p class="empty-msg">No contacts yet. Add your first one below 👇</p>
+    {% endif %}
+
+    <div class="contact-grid">
+      {% for contact in contacts %}
+      <div class="contact-card">
+        <div class="circle-photo">👤</div>
+        <h3>{{ contact.name }}</h3>
+        <div class="card-details">
+          <p>📞 {{ contact.phone }}</p>
+          <p>📧 {{ contact.email }}</p>
+          <p>💬 {{ contact.whatsapp }}</p>
+          <p>📷 {{ contact.instagram }}</p>
+          <p>🩸 {{ contact.blood }}</p>
+        </div>
+        <div class="card-actions">
+          <a href="/delete/{{ contact._id }}" class="delete-btn">❌ Delete</a>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Add Contact Form -->
+    <h2 id="add-contact">Add Contact</h2>
+    <form action="/add" method="POST" class="contact-form">
+      <div class="form-grid">
+        <input type="text" name="name" placeholder="Full Name" required>
+        <input type="text" name="phone" placeholder="Phone" required>
+        <input type="email" name="email" placeholder="Email">
+        <input type="text" name="whatsapp" placeholder="WhatsApp">
+        <input type="text" name="instagram" placeholder="Instagram">
+        <input type="text" name="blood" placeholder="Blood Group">
+      </div>
+      <button type="submit">➕ Save Contact</button>
+    </form>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>Contact book 📔📔</p>
+  </footer>
+</body>
+</html>
